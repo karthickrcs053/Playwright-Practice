@@ -20,6 +20,12 @@ pipeline {
 
         }
 
+        stage('Build Completed') {
+    steps {
+        echo 'Pipeline executed successfully!'
+    }
+}
+
     }
 
 }
