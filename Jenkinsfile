@@ -2,9 +2,19 @@ pipeline {
 
     agent any
 
+    parameters {
+
+    choice(
+        name: 'BROWSER',
+        choices: ['chromium', 'firefox', 'webkit'],
+        description: 'Select the browser'
+    )
+
+}
+
     environment {
 
-    BROWSER = "chromium"
+    
 
     TEST_ENV = "QA"
 
@@ -47,12 +57,11 @@ stage('Custom Variables') {
 
 }
 
-        stage('Run Playwright Tests') {
-            steps {
-                bat 'call npx playwright test'
-            }
-        }
+stage('Run Playwright Tests') {
+    steps {
+        bat 'call npx playwright test --project=%BROWSER%'
     }
+}
 
     post {
 
