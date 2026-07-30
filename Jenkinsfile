@@ -12,17 +12,7 @@ pipeline {
 
 }
 
-stage('Custom Variables') {
 
-    steps {
-
-        bat 'echo Browser: %BROWSER%'
-        bat 'echo Environment: %TEST_ENV%'
-        bat 'echo Team: %TEAM%'
-
-    }
-
-}
 
     stages {
 
@@ -40,6 +30,18 @@ stage('Custom Variables') {
         bat 'echo Job Name: %JOB_NAME%'
         bat 'echo Workspace: %WORKSPACE%'
         bat 'echo Node Name: %NODE_NAME%'
+
+    }
+
+}
+
+stage('Custom Variables') {
+
+    steps {
+
+        bat 'echo Browser: %BROWSER%'
+        bat 'echo Environment: %TEST_ENV%'
+        bat 'echo Team: %TEAM%'
 
     }
 
