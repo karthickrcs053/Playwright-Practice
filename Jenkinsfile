@@ -19,9 +19,14 @@ pipeline {
 
     post {
 
-        always {
-            echo 'Pipeline execution completed.'
-        }
+    always {
+
+        echo 'Pipeline execution completed.'
+
+        archiveArtifacts artifacts: 'playwright-report/**', fingerprint: true
+
+        archiveArtifacts artifacts: 'test-results/**', fingerprint: true
+    }
 
         success {
             echo 'All Playwright tests passed successfully!'
