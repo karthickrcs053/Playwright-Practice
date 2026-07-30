@@ -62,6 +62,7 @@ stage('Run Playwright Tests') {
         bat 'call npx playwright test --project=%BROWSER%'
     }
 }
+    }
 
     post {
 
