@@ -5,27 +5,34 @@ pipeline {
     stages {
 
         stage('Install Dependencies') {
-
             steps {
                 bat 'call npm install'
             }
-
         }
 
         stage('Run Playwright Tests') {
-
             steps {
                 bat 'call npx playwright test'
             }
+        }
+    }
 
+    post {
+
+        always {
+            echo 'Pipeline execution completed.'
         }
 
-        stage('Build Completed') {
-    steps {
-        echo 'Pipeline executed successfully!'
-    }
-}
+        success {
+            echo 'All Playwright tests passed successfully!'
+        }
 
-    }
+        failure {
+            echo 'Playwright tests failed. Please check the console output.'
+        }
 
+        cleanup {
+            echo 'Cleanup completed.'
+        }
+    }
 }
