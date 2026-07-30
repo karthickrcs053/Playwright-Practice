@@ -2,6 +2,28 @@ pipeline {
 
     agent any
 
+    environment {
+
+    BROWSER = "chromium"
+
+    TEST_ENV = "QA"
+
+    TEAM = "Automation"
+
+}
+
+stage('Custom Variables') {
+
+    steps {
+
+        bat 'echo Browser: %BROWSER%'
+        bat 'echo Environment: %TEST_ENV%'
+        bat 'echo Team: %TEAM%'
+
+    }
+
+}
+
     stages {
 
         stage('Install Dependencies') {
@@ -9,6 +31,19 @@ pipeline {
                 bat 'call npm install'
             }
         }
+
+        stage('Jenkins Environment') {
+
+    steps {
+
+        bat 'echo Build Number: %BUILD_NUMBER%'
+        bat 'echo Job Name: %JOB_NAME%'
+        bat 'echo Workspace: %WORKSPACE%'
+        bat 'echo Node Name: %NODE_NAME%'
+
+    }
+
+}
 
         stage('Run Playwright Tests') {
             steps {
